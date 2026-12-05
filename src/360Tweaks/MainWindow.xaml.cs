@@ -196,7 +196,7 @@ public partial class MainWindow : Window
         switch (page)
         {
             case "Startup":
-                AddToolButton("Refresh startup entries", () => { RenderStartupEntries(); return Task.CompletedTask; });
+                AddToolButton("Refresh startup entries", () => { ShowPage("Startup"); return Task.CompletedTask; });
                 RenderStartupEntries();
                 break;
             case "Cleaner":
@@ -206,6 +206,7 @@ public partial class MainWindow : Window
                 {
                     var p = _maintenanceService.PreviewUserTempCleanup();
                     SetToolOutput($"Scan complete: {p.FileCount:N0} files, {FormatBytes(p.Bytes)} eligible in {p.Folder}");
+                    return Task.CompletedTask;
                 });
                 AddToolButton("Clean selected temporary files", () =>
                 {
