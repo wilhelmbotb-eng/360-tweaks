@@ -18,6 +18,8 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Restore
-        run: dotnet restore ./src/360Tweaks/360Tweaks.csproj
-      - name: Build
+        run: dotnet restore ./tests/RegistryEngine.Smoke/RegistryEngine.Smoke.csproj
+      - name: Build application
         run: dotnet build ./src/360Tweaks/360Tweaks.csproj --configuration Release --no-restore
+      - name: Run registry transaction smoke tests
+        run: dotnet run --project ./tests/RegistryEngine.Smoke/RegistryEngine.Smoke.csproj --configuration Release
