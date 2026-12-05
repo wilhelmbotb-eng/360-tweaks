@@ -74,7 +74,7 @@
                         </Border>
                         <StackPanel Margin="11,1,0,0" VerticalAlignment="Center">
                             <TextBlock Text="360 TWEAKS" FontSize="14" FontWeight="Bold" Foreground="#FFF0F2F4" />
-                            <TextBlock Text="WINDOWS CONTROL CENTRE" FontSize="8" CharacterSpacing="90" Foreground="#FF818A92" Margin="0,4,0,0"/>
+                            <TextBlock Text="WINDOWS CONTROL CENTRE" FontSize="8" Foreground="#FF818A92" Margin="0,4,0,0"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
@@ -156,7 +156,7 @@
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="360  /  SYSTEM CONTROL" FontSize="9" FontWeight="Bold" Foreground="#FFAEB7BE" CharacterSpacing="100"/>
+                                        <TextBlock Text="360  /  SYSTEM CONTROL" FontSize="9" FontWeight="Bold" Foreground="#FFAEB7BE"/>
                                         <TextBlock Text="Take control of your PC." FontSize="30" FontWeight="SemiBold" Foreground="#FFF4F6F7" Margin="0,12,0,7"/>
                                         <TextBlock Text="A focused toolkit for understanding, maintaining and tuning Windows." FontSize="12" Foreground="#FFB0B8BF"/>
                                         <Button Content="OPEN TWEAK CATALOGUE    →" Click="OpenTweaks_Click" HorizontalAlignment="Left" Margin="0,22,0,0" Background="#FFDCE1E5" Foreground="#FF171A1D" BorderBrush="#FFDCE1E5" Padding="17,10" FontSize="10"/>
