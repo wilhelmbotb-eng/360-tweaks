@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Text.Json;
+using Microsoft.Win32;
 using _360Tweaks.Models;
 using _360Tweaks.Services;
 
@@ -13,6 +14,8 @@ public partial class MainWindow : Window
     private readonly ActivityLog _activityLog = new();
     private readonly PowerPlanService _powerPlanService;
     private readonly MaintenanceService _maintenanceService = new();
+    private readonly RegistryChangeService _registryChangeService;
+    private readonly Dictionary<string, string> _registryBackups = new(StringComparer.OrdinalIgnoreCase);
     private TextBlock? _toolOutput;
     private string? _lastPowerPlanBackupId;
 
@@ -20,6 +23,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         _powerPlanService = new PowerPlanService(_activityLog);
+        _registryChangeService = new RegistryChangeService(_activityLog);
         TweakCount.Text = TweakCatalog.All.Count.ToString();
         RefreshTweaks();
         _ = _activityLog.WriteAsync("ApplicationStarted", "Success", $"Version 0.3.0 on {Environment.OSVersion}");
@@ -31,6 +35,67 @@ public partial class MainWindow : Window
     }
 
     private void OpenTweaks_Click(object sender, RoutedEventArgs e) => ShowPage("Tweaks");
+
+
+    private async void ReviewTweak_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string id }) return;
+        var tweak = TweakCatalog.All.FirstOrDefault(item => item.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+        if (tweak is null) return;
+
+        if (id == "power-plan") { ShowPage("Power"); return; }
+        if (id == "startup-apps") { ShowPage("Startup"); return; }
+        if (id == "temporary-files") { ShowPage("Cleaner"); return; }
+
+        var request = id switch
+        {
+            "windows-game-mode" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\GameBar", "AutoGameModeEnabled", RegistryValueKind.DWord, 1),
+            "visual-effects" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects", "VisualFXSetting", RegistryValueKind.DWord, 2),
+            "game-bar" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", RegistryValueKind.DWord, 0),
+            _ => null
+        };
+
+        if (request is null)
+        {
+            MessageBox.Show("This entry is not connected to an apply action yet.", "360 Tweaks", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        if (_registryBackups.TryGetValue(id, out var existingBackup))
+        {
+            var revert = MessageBox.Show($"A backup exists for '{tweak.Name}'. Restore the original setting now?", "Revert tweak", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (revert != MessageBoxResult.Yes) return;
+            var restored = await _registryChangeService.RevertAsync(existingBackup);
+            MessageBox.Show(restored.Message, "360 Tweaks", MessageBoxButton.OK,
+                restored.Success ? MessageBoxImage.Information : MessageBoxImage.Warning);
+            if (restored.Success) _registryBackups.Remove(id);
+            return;
+        }
+
+        var preview = _registryChangeService.Preview(request);
+        if (!preview.IsValid)
+        {
+            MessageBox.Show(preview.Message, "Tweak unavailable", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
+        var confirm = MessageBox.Show(
+            $"{tweak.Description}\n\nCurrent value: {preview.CurrentValue}\nProposed value: {preview.ProposedValue}\nRisk: {tweak.Risk}\n\nNo change has been made yet. Apply this setting and save the original value for rollback?",
+            $"Review {tweak.Name}", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        if (confirm != MessageBoxResult.Yes) return;
+
+        var result = await _registryChangeService.ApplyAsync(request);
+        if (result.Success && result.BackupId is not null)
+            _registryBackups[id] = result.BackupId;
+        MessageBox.Show(result.Message, "360 Tweaks", MessageBoxButton.OK,
+            result.Success ? MessageBoxImage.Information : MessageBoxImage.Warning);
+    }
 
     private void ShowPage(string page)
     {
