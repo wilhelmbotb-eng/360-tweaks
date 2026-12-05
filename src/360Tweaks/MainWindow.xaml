@@ -69,7 +69,7 @@
        <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="9" Padding="17" Margin="0,0,0,10">
         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
          <StackPanel><StackPanel Orientation="Horizontal"><TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="{Binding Category, StringFormat=  •  {0}}" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="8,1,0,0"/></StackPanel><TextBlock Text="{Binding Description}" FontSize="12" Foreground="#FFADB5BC" TextWrapping="Wrap" Margin="0,7,15,0"/><TextBlock Text="{Binding StatusNote}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,0"/></StackPanel>
-         <StackPanel Grid.Column="1" VerticalAlignment="Top"><Border Background="#FF30363B" CornerRadius="5" Padding="9,5"><TextBlock Text="NOT IMPLEMENTED" FontSize="9" Foreground="#FFD9DEE3"/></Border><TextBlock Text="{Binding Risk, StringFormat=Risk: {0}}" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right" Margin="0,8,0,0"/></StackPanel>
+         <StackPanel Grid.Column="1" VerticalAlignment="Top"><TextBlock Text="{Binding Risk, StringFormat=Risk: {0}}" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right" Margin="0,0,0,8"/><Button Content="Review / apply" Tag="{Binding Id}" Click="ReviewTweak_Click" IsEnabled="{Binding IsImplemented}" MinWidth="112"/></StackPanel>
         </Grid>
        </Border>
       </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
