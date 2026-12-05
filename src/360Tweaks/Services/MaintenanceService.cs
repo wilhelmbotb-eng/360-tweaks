@@ -212,6 +212,45 @@ public sealed class MaintenanceService
             : new(false, "The Windows CPU assessment did not complete.", result.Output);
     }
 
+    public ToolResult CreateSystemRestorePoint()
+    {
+        EnsureWindows();
+        try
+        {
+            var script = "Checkpoint-Computer -Description '360 Tweaks restore point' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop";
+            var encoded = Convert.ToBase64String(System.Text.Encoding.Unicode.GetBytes(script));
+            Process.Start(new ProcessStartInfo("powershell.exe")
+            {
+                Arguments = "-NoProfile -EncodedCommand " + encoded,
+                UseShellExecute = true,
+                Verb = "runas"
+            });
+            return new(true, "Windows System Restore was launched with administrator approval. Check the elevated PowerShell window for completion or errors.");
+        }
+        catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
+        {
+            return new(false, "Administrator approval was cancelled. No restore point was created.");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return new(false, ex.Message);
+        }
+    }
+
+    public ToolResult OpenSystemProtection()
+    {
+        EnsureWindows();
+        try
+        {
+            Process.Start(new ProcessStartInfo("SystemPropertiesProtection.exe") { UseShellExecute = true });
+            return new(true, "System Protection settings opened. Restore point creation requires protection to be enabled for the system drive.");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return new(false, ex.Message);
+        }
+    }
+
     public ToolResult OpenWindowsGameMode()
     {
         EnsureWindows();
