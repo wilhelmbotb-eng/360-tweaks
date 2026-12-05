@@ -16,6 +16,7 @@ A Windows 10/11 optimisation and diagnostics utility built independently for the
 - Windows registry smoke tests in CI for preview, apply and revert scenarios
 - Power plan inventory and explicit switching using powercfg.exe
 - Previous power plan is persisted to a backup and can be restored
+- GitHub Actions publishes a self-contained Windows x64 development build artifact after CI checks pass (14-day retention)
 - Catalogue entries remain unavailable until each tweak is independently implemented and verified
 
 ## Design and safety principles

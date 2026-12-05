@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,5 +22,14 @@ jobs:
         run: dotnet restore ./tests/RegistryEngine.Smoke/RegistryEngine.Smoke.csproj
       - name: Build application
         run: dotnet build ./src/360Tweaks/360Tweaks.csproj --configuration Release --no-restore
-      - name: Run registry transaction smoke tests
+      - name: Run Windows smoke tests
         run: dotnet run --project ./tests/RegistryEngine.Smoke/RegistryEngine.Smoke.csproj --configuration Release
+      - name: Publish self-contained Windows x64 build
+        run: dotnet publish ./src/360Tweaks/360Tweaks.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true --output ./artifacts/360Tweaks-win-x64
+      - name: Upload Windows x64 development build
+        uses: actions/upload-artifact@v4
+        with:
+          name: 360Tweaks-development-win-x64
+          path: ./artifacts/360Tweaks-win-x64/
+          if-no-files-found: error
+          retention-days: 14
