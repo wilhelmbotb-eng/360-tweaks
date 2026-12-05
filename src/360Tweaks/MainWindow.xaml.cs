@@ -79,7 +79,7 @@ public partial class MainWindow : Window
                 _ = _activityLog.WriteAsync("SystemSnapshot", "Failed", ex.Message);
             }
         }
-        else if (page is "Startup" or "Cleaner" or "Network" or "Services" or "Debloat" or "Drivers" or "Gaming" or "Benchmark" or "Repair")
+        else if (page is "Startup" or "Cleaner" or "Network" or "Services" or "Debloat" or "Drivers" or "Gaming" or "Benchmark" or "Repair" or "Restore")
         {
             BuildToolPage(page);
         }
@@ -191,6 +191,7 @@ public partial class MainWindow : Window
             "Gaming" => "Open Windows Game Mode settings and choose a power plan suited to your device. 360 does not promise a fixed FPS increase.",
             "Benchmark" => "Run the built-in Windows CPU compression assessment. Close heavy applications first and compare results on the same PC.",
             "Repair" => "Run built-in Windows integrity checks. These tools can take time and require administrator approval.",
+            "Restore" => "Create a Windows restore point before making major system changes and review 360 Tweaks activity records.",
             _ => "Windows maintenance tools."
         };
 
@@ -251,6 +252,27 @@ public partial class MainWindow : Window
                     SetToolOutput("Running WinSAT CPU compression assessment. This may take up to two minutes...");
                     ShowToolResult(await _maintenanceService.RunCpuBenchmarkAsync());
                 });
+                break;
+            case "Restore":
+                AddToolButton("Create Windows restore point", () =>
+                {
+                    var confirm = MessageBox.Show("Create a Windows restore point now? Windows may require administrator approval and System Protection must be enabled.", "Create restore point", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                    if (confirm == MessageBoxResult.Yes) ShowToolResult(_maintenanceService.CreateSystemRestorePoint());
+                    return Task.CompletedTask;
+                });
+                AddToolButton("Open System Protection settings", () => { ShowToolResult(_maintenanceService.OpenSystemProtection()); return Task.CompletedTask; });
+                AddInfoCard("ACTIVITY LOGS", _activityLog.LogDirectory, "Local JSONL records of operations performed by 360 Tweaks.");
+                try
+                {
+                    foreach (var log in Directory.Exists(_activityLog.LogDirectory)
+                        ? Directory.GetFiles(_activityLog.LogDirectory, "activity-*.jsonl").OrderByDescending(x => x).Take(6)
+                        : Array.Empty<string>())
+                        AddInfoCard("ACTIVITY FILE", Path.GetFileName(log), new FileInfo(log).Length.ToString("N0") + " bytes");
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    AddInfoCard("ACTIVITY LOGS", "Unavailable", ex.Message);
+                }
                 break;
             case "Repair":
                 AddToolButton("Run System File Checker (SFC)", () =>
