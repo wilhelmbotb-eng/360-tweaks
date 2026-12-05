@@ -2,19 +2,32 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="360 Tweaks" Height="900" Width="1480" MinHeight="760" MinWidth="1180"
-        WindowStartupLocation="CenterScreen" Background="#FF101214"
-        Foreground="#FFE9ECEF" FontFamily="Segoe UI">
+        WindowStartupLocation="CenterScreen" Background="#FFF4F8FD"
+        Foreground="#FF172B43" FontFamily="Segoe UI">
     <Window.Resources>
-        <SolidColorBrush x:Key="SurfaceBrush" Color="#FF171A1D"/>
-        <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#FF1D2125"/>
-        <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#FF282D32"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#FFD7DCE1"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="#FFF7FAFE"/>
+        <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#FFEAF3FC"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#FF2F80ED"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#FFDCE7F2"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#FF71849A"/>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#FFF0F6FD"/>
+            <Setter Property="Foreground" Value="#FF24476B"/>
+            <Setter Property="BorderBrush" Value="#FFD5E5F4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="13,9"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
         <Style x:Key="NavButton" TargetType="Button">
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#FFA4ABB2"/>
+            <Setter Property="Foreground" Value="#FF61758C"/>
             <Setter Property="Padding" Value="14,11"/>
             <Setter Property="Margin" Value="0,2"/>
             <Setter Property="FontSize" Value="12"/>
@@ -27,8 +40,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="NavRoot" Property="Background" Value="#FF252A2F"/>
-                                <Setter Property="Foreground" Value="#FFF3F5F6"/>
+                                <Setter TargetName="NavRoot" Property="Background" Value="#FFE7F1FC"/>
+                                <Setter Property="Foreground" Value="#FF173B63"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="NavRoot" Property="Opacity" Value="0.7"/>
@@ -41,12 +54,12 @@
         <Style x:Key="SectionLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="9"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="#FF737C84"/>
+            <Setter Property="Foreground" Value="#FF71849A"/>
             <Setter Property="Margin" Value="13,22,0,8"/>
         </Style>
         <Style x:Key="PanelCard" TargetType="Border">
-            <Setter Property="Background" Value="#FF191D20"/>
-            <Setter Property="BorderBrush" Value="#FF2B3136"/>
+            <Setter Property="Background" Value="#FFFFFFFF"/>
+            <Setter Property="BorderBrush" Value="#FFDCE7F2"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="18"/>
@@ -54,7 +67,7 @@
         <Style x:Key="MetricLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="9"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="#FF89929A"/>
+            <Setter Property="Foreground" Value="#FF71849A"/>
         </Style>
     </Window.Resources>
 
@@ -65,27 +78,27 @@
         </Grid.ColumnDefinitions>
 
         <!-- Navigation rail -->
-        <Border Grid.Column="0" Background="#FF141719" BorderBrush="#FF292F34" BorderThickness="0,0,1,0">
+        <Border Grid.Column="0" Background="#FFF9FBFE" BorderBrush="#FFE1EAF4" BorderThickness="0,0,1,0">
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Top" Margin="20,24,18,24">
                     <StackPanel Orientation="Horizontal">
-                        <Border Width="38" Height="38" CornerRadius="9" Background="#FFD9DEE3">
-                            <TextBlock Text="360" Foreground="#FF111416" FontSize="14" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border Width="38" Height="38" CornerRadius="9" Background="#FF2F80ED">
+                            <TextBlock Text="360" Foreground="#FFFFFFFF" FontSize="14" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <StackPanel Margin="11,1,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="360 TWEAKS" FontSize="14" FontWeight="Bold" Foreground="#FFF0F2F4" />
-                            <TextBlock Text="WINDOWS CONTROL CENTRE" FontSize="8" Foreground="#FF818A92" Margin="0,4,0,0"/>
+                            <TextBlock Text="360 TWEAKS" FontSize="14" FontWeight="Bold" Foreground="#FF172B43" />
+                            <TextBlock Text="WINDOWS CONTROL CENTRE" FontSize="8" Foreground="#FF8193A8" Margin="0,4,0,0"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Bottom" Margin="19,12,19,20">
-                    <Border Height="1" Background="#FF2A3035" Margin="0,0,0,14"/>
+                    <Border Height="1" Background="#FFE4EDF7" Margin="0,0,0,14"/>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Ellipse Width="6" Height="6" Fill="#FFB8C0C7" Margin="0,0,8,0"/>
-                        <TextBlock Text="LOCAL DEVICE" FontSize="9" FontWeight="Bold" Foreground="#FF9AA3AB"/>
+                        <Ellipse Width="6" Height="6" Fill="#FF2F80ED" Margin="0,0,8,0"/>
+                        <TextBlock Text="LOCAL DEVICE" FontSize="9" FontWeight="Bold" Foreground="#FF71849A"/>
                     </StackPanel>
-                    <TextBlock Text="Version 0.3.0  •  Development" FontSize="9" Foreground="#FF69727A" Margin="0,8,0,0"/>
+                    <TextBlock Text="Version 0.3.0  •  Development" FontSize="9" Foreground="#FF8A9BB0" Margin="0,8,0,0"/>
                 </StackPanel>
 
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -121,19 +134,19 @@
                 <RowDefinition Height="66"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <Border Grid.Row="0" Background="#FF121517" BorderBrush="#FF292F34" BorderThickness="0,0,0,1">
+            <Border Grid.Row="0" Background="#FFFFFFFF" BorderBrush="#FFE1EAF4" BorderThickness="0,0,0,1">
                 <Grid Margin="30,0,32,0">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock x:Name="PageTitle" Text="Overview" FontSize="16" FontWeight="SemiBold" Foreground="#FFF1F3F5"/>
-                        <TextBlock Text="  /  " Foreground="#FF596168" FontSize="12" VerticalAlignment="Center"/>
-                        <TextBlock Text="360 TWEAKS" Foreground="#FF77818A" FontSize="9" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="PageTitle" Text="Overview" FontSize="16" FontWeight="SemiBold" Foreground="#FF172B43"/>
+                        <TextBlock Text="  /  " Foreground="#FFA6B6C8" FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock Text="360 TWEAKS" Foreground="#FF71849A" FontSize="9" FontWeight="Bold" VerticalAlignment="Center"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Background="#FF1B2024" BorderBrush="#FF30373D" BorderThickness="1" CornerRadius="12" Padding="10,5">
+                        <Border Background="#FFF0F6FD" BorderBrush="#FFDCE7F2" BorderThickness="1" CornerRadius="12" Padding="10,5">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="6" Height="6" Fill="#FFBFC7CE" Margin="0,0,7,0"/>
-                                <TextBlock Text="LOCAL MODE" FontSize="9" FontWeight="Bold" Foreground="#FFB7C0C7"/>
+                                <Ellipse Width="6" Height="6" Fill="#FF2F80ED" Margin="0,0,7,0"/>
+                                <TextBlock Text="LOCAL MODE" FontSize="9" FontWeight="Bold" Foreground="#FF61758C"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -145,27 +158,27 @@
                     <!-- Dashboard -->
                     <Grid x:Name="OverviewPage">
                         <StackPanel>
-                            <Border CornerRadius="13" BorderBrush="#FF353C42" BorderThickness="1" Padding="27" Margin="0,0,0,20">
+                            <Border CornerRadius="13" BorderBrush="#FFCBDEEF" BorderThickness="1" Padding="27" Margin="0,0,0,20">
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                        <GradientStop Color="#FF292F34" Offset="0"/>
-                                        <GradientStop Color="#FF1A1E22" Offset="0.58"/>
-                                        <GradientStop Color="#FF15191C" Offset="1"/>
+                                        <GradientStop Color="#FFE1EAF4" Offset="0"/>
+                                        <GradientStop Color="#FFEAF4FD" Offset="0.58"/>
+                                        <GradientStop Color="#FFDCEEFF" Offset="1"/>
                                     </LinearGradientBrush>
                                 </Border.Background>
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="360  /  SYSTEM CONTROL" FontSize="9" FontWeight="Bold" Foreground="#FFAEB7BE"/>
-                                        <TextBlock Text="Take control of your PC." FontSize="30" FontWeight="SemiBold" Foreground="#FFF4F6F7" Margin="0,12,0,7"/>
-                                        <TextBlock Text="A focused toolkit for understanding, maintaining and tuning Windows." FontSize="12" Foreground="#FFB0B8BF"/>
-                                        <Button Content="OPEN TWEAK CATALOGUE    →" Click="OpenTweaks_Click" HorizontalAlignment="Left" Margin="0,22,0,0" Background="#FFDCE1E5" Foreground="#FF171A1D" BorderBrush="#FFDCE1E5" Padding="17,10" FontSize="10"/>
+                                        <TextBlock Text="360  /  SYSTEM CONTROL" FontSize="9" FontWeight="Bold" Foreground="#FF52769B"/>
+                                        <TextBlock Text="Take control of your PC." FontSize="30" FontWeight="SemiBold" Foreground="#FF173B63" Margin="0,12,0,7"/>
+                                        <TextBlock Text="A focused toolkit for understanding, maintaining and tuning Windows." FontSize="12" Foreground="#FF61758C"/>
+                                        <Button Content="OPEN TWEAK CATALOGUE    →" Click="OpenTweaks_Click" HorizontalAlignment="Left" Margin="0,22,0,0" Background="#FF2F80ED" Foreground="#FFFFFFFF" BorderBrush="#FF2F80ED" Padding="17,10" FontSize="10"/>
                                     </StackPanel>
                                     <Grid Grid.Column="1" Width="148" Height="148" VerticalAlignment="Center" Margin="20,0,5,0">
-                                        <Ellipse Stroke="#FF515A62" StrokeThickness="1" Opacity="0.65"/>
-                                        <Ellipse Margin="10" Stroke="#FF68727B" StrokeThickness="1" Opacity="0.45"/>
-                                        <Ellipse Margin="21" Stroke="#FF8B959D" StrokeThickness="1" Opacity="0.25"/>
-                                        <TextBlock Text="360" FontSize="38" FontWeight="Light" Foreground="#FFE0E5E9" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Ellipse Stroke="#FFB9D4EC" StrokeThickness="1" Opacity="0.65"/>
+                                        <Ellipse Margin="10" Stroke="#FF9FC5E8" StrokeThickness="1" Opacity="0.45"/>
+                                        <Ellipse Margin="21" Stroke="#FFBFD9F0" StrokeThickness="1" Opacity="0.25"/>
+                                        <TextBlock Text="360" FontSize="38" FontWeight="Light" Foreground="#FF2F80ED" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Grid>
                             </Border>
@@ -177,23 +190,23 @@
                                         <TextBlock Text="TWEAK CATALOGUE" Style="{StaticResource MetricLabel}"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,9,0,3">
                                             <TextBlock x:Name="TweakCount" Text="0" FontSize="28" FontWeight="SemiBold"/>
-                                            <TextBlock Text="  entries" FontSize="10" Foreground="#FF89929A" VerticalAlignment="Bottom" Margin="0,0,0,5"/>
+                                            <TextBlock Text="  entries" FontSize="10" Foreground="#FF71849A" VerticalAlignment="Bottom" Margin="0,0,0,5"/>
                                         </StackPanel>
-                                        <TextBlock Text="Available optimisation entries" FontSize="10" Foreground="#FF858E96"/>
+                                        <TextBlock Text="Available optimisation entries" FontSize="10" Foreground="#FF71849A"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="1" Style="{StaticResource PanelCard}" Margin="4,0">
                                     <StackPanel>
                                         <TextBlock Text="CHANGE PROTECTION" Style="{StaticResource MetricLabel}"/>
                                         <TextBlock Text="ENABLED" FontSize="22" FontWeight="SemiBold" Margin="0,11,0,3"/>
-                                        <TextBlock Text="Preview-first • rollback-aware" FontSize="10" Foreground="#FF858E96"/>
+                                        <TextBlock Text="Preview-first • rollback-aware" FontSize="10" Foreground="#FF71849A"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Column="2" Style="{StaticResource PanelCard}" Margin="8,0,0,0">
                                     <StackPanel>
                                         <TextBlock Text="EXECUTION MODE" Style="{StaticResource MetricLabel}"/>
                                         <TextBlock Text="LOCAL" FontSize="22" FontWeight="SemiBold" Margin="0,11,0,3"/>
-                                        <TextBlock Text="Actions run on this device" FontSize="10" Foreground="#FF858E96"/>
+                                        <TextBlock Text="Actions run on this device" FontSize="10" Foreground="#FF71849A"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
@@ -203,8 +216,8 @@
                                 <Border Style="{StaticResource PanelCard}" Margin="0,0,8,0">
                                     <StackPanel>
                                         <Grid>
-                                            <TextBlock Text="QUICK ACCESS" FontSize="10" FontWeight="Bold" Foreground="#FFB7C0C7"/>
-                                            <TextBlock Text="TOOLS" FontSize="9" Foreground="#FF6F7981" HorizontalAlignment="Right"/>
+                                            <TextBlock Text="QUICK ACCESS" FontSize="10" FontWeight="Bold" Foreground="#FF61758C"/>
+                                            <TextBlock Text="TOOLS" FontSize="9" Foreground="#FF8296AC" HorizontalAlignment="Right"/>
                                         </Grid>
                                         <Button Content="▦    Browse tweak catalogue     →" Tag="Tweaks" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,15,0,0" Padding="13,13"/>
                                         <Button Content="▤    View system information      →" Tag="System" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,8,0,0" Padding="13,13"/>
@@ -217,16 +230,16 @@
                                 </Border>
                                 <Border Grid.Column="1" Style="{StaticResource PanelCard}" Margin="8,0,0,0">
                                     <StackPanel>
-                                        <TextBlock Text="BUILT AROUND CONTROL" FontSize="10" FontWeight="Bold" Foreground="#FFB7C0C7"/>
+                                        <TextBlock Text="BUILT AROUND CONTROL" FontSize="10" FontWeight="Bold" Foreground="#FF61758C"/>
                                         <TextBlock Text="Nothing changes silently." FontSize="17" FontWeight="SemiBold" Margin="0,16,0,7"/>
-                                        <TextBlock Text="Review system changes before applying them. Supported actions preserve original settings where rollback is available." FontSize="11" Foreground="#FF9AA3AB" TextWrapping="Wrap" LineHeight="18"/>
-                                        <Border Background="#FF242A2F" CornerRadius="6" Padding="10" Margin="0,18,0,0">
-                                            <TextBlock Text="PREVIEW  →  CONFIRM  →  VERIFY" FontSize="9" FontWeight="Bold" Foreground="#FFD2D8DD" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Review system changes before applying them. Supported actions preserve original settings where rollback is available." FontSize="11" Foreground="#FF71849A" TextWrapping="Wrap" LineHeight="18"/>
+                                        <Border Background="#FFEAF3FC" CornerRadius="6" Padding="10" Margin="0,18,0,0">
+                                            <TextBlock Text="PREVIEW  →  CONFIRM  →  VERIFY" FontSize="9" FontWeight="Bold" Foreground="#FF2F80ED" HorizontalAlignment="Center"/>
                                         </Border>
                                     </StackPanel>
                                 </Border>
                             </Grid>
-                            <TextBlock Text="360 TWEAKS IS STILL IN DEVELOPMENT. AVAILABLE ACTIONS ARE SHOWN ONLY WHEN THEIR IMPLEMENTATION IS CONNECTED." FontSize="9" Foreground="#FF68727A" TextWrapping="Wrap" Margin="2,19,0,0"/>
+                            <TextBlock Text="360 TWEAKS IS STILL IN DEVELOPMENT. AVAILABLE ACTIONS ARE SHOWN ONLY WHEN THEIR IMPLEMENTATION IS CONNECTED." FontSize="9" Foreground="#FF8296AC" TextWrapping="Wrap" Margin="2,19,0,0"/>
                         </StackPanel>
                     </Grid>
 
@@ -234,26 +247,26 @@
                     <Grid x:Name="TweaksPage" Visibility="Collapsed">
                         <StackPanel>
                             <TextBlock Text="Tweak catalogue" FontSize="27" FontWeight="SemiBold"/>
-                            <TextBlock Text="Explore Windows adjustments. Review the purpose and risk of each entry before applying it." Foreground="#FF929BA3" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,20"/>
+                            <TextBlock Text="Explore Windows adjustments. Review the purpose and risk of each entry before applying it." Foreground="#FF71849A" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,20"/>
                             <ComboBox x:Name="CategoryFilter" Width="230" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="CategoryFilter_SelectionChanged" Padding="9" Margin="0,0,0,16">
                                 <ComboBoxItem Content="All categories"/><ComboBoxItem Content="Gaming"/><ComboBoxItem Content="Power"/><ComboBoxItem Content="System"/><ComboBoxItem Content="Storage"/><ComboBoxItem Content="Network"/>
                             </ComboBox>
                             <ItemsControl x:Name="TweakList">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Background="#FF191D20" BorderBrush="#FF2C3338" BorderThickness="1" CornerRadius="9" Padding="17" Margin="0,0,0,9">
+                                        <Border Background="#FFFFFFFF" BorderBrush="#FFDCE7F2" BorderThickness="1" CornerRadius="9" Padding="17" Margin="0,0,0,9">
                                             <Grid>
                                                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                                 <StackPanel>
                                                     <StackPanel Orientation="Horizontal">
                                                         <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"/>
-                                                        <TextBlock Text="{Binding Category, StringFormat=  /  {0}}" FontSize="10" Foreground="#FF89929A" VerticalAlignment="Center" Margin="9,1,0,0"/>
+                                                        <TextBlock Text="{Binding Category, StringFormat=  /  {0}}" FontSize="10" Foreground="#FF71849A" VerticalAlignment="Center" Margin="9,1,0,0"/>
                                                     </StackPanel>
-                                                    <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#FFADB5BC" TextWrapping="Wrap" Margin="0,7,16,0"/>
-                                                    <TextBlock Text="{Binding StatusNote}" FontSize="10" Foreground="#FF838D95" Margin="0,8,0,0"/>
+                                                    <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#FF61758C" TextWrapping="Wrap" Margin="0,7,16,0"/>
+                                                    <TextBlock Text="{Binding StatusNote}" FontSize="10" Foreground="#FF8193A8" Margin="0,8,0,0"/>
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="1" VerticalAlignment="Top">
-                                                    <TextBlock Text="{Binding Risk, StringFormat=RISK  /  {0}}" FontSize="9" Foreground="#FF929BA3" HorizontalAlignment="Right" Margin="0,0,0,8"/>
+                                                    <TextBlock Text="{Binding Risk, StringFormat=RISK  /  {0}}" FontSize="9" Foreground="#FF71849A" HorizontalAlignment="Right" Margin="0,0,0,8"/>
                                                     <Button Content="Review action" Tag="{Binding Id}" Click="ReviewTweak_Click" IsEnabled="{Binding IsImplemented}" MinWidth="112" FontSize="10"/>
                                                 </StackPanel>
                                             </Grid>
@@ -268,22 +281,22 @@
                     <Grid x:Name="PowerPage" Visibility="Collapsed">
                         <StackPanel>
                             <TextBlock Text="Power plans" FontSize="27" FontWeight="SemiBold"/>
-                            <TextBlock Text="Choose how Windows balances performance and energy use. Your previous plan is saved before switching." Foreground="#FF929BA3" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,20"/>
+                            <TextBlock Text="Choose how Windows balances performance and energy use. Your previous plan is saved before switching." Foreground="#FF71849A" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,20"/>
                             <Border Style="{StaticResource PanelCard}" Padding="23">
                                 <StackPanel>
-                                    <TextBlock Text="WINDOWS POWER CONFIGURATION" FontSize="9" FontWeight="Bold" Foreground="#FF89929A"/>
+                                    <TextBlock Text="WINDOWS POWER CONFIGURATION" FontSize="9" FontWeight="Bold" Foreground="#FF71849A"/>
                                     <ComboBox x:Name="PowerPlanSelector" DisplayMemberPath="Name" MinHeight="40" Padding="9" Margin="0,14,0,13"/>
-                                    <TextBlock x:Name="PowerPlanStatus" Text="Reading power plans..." FontSize="12" Foreground="#FFD5DADF" TextWrapping="Wrap" Margin="0,0,0,16"/>
+                                    <TextBlock x:Name="PowerPlanStatus" Text="Reading power plans..." FontSize="12" Foreground="#FF52769B" TextWrapping="Wrap" Margin="0,0,0,16"/>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Content="Set active plan" Click="ActivatePowerPlan_Click" Background="#FFD9DEE3" Foreground="#FF171A1D" BorderBrush="#FFD9DEE3" Margin="0,0,9,0"/>
+                                        <Button Content="Set active plan" Click="ActivatePowerPlan_Click" Background="#FF2F80ED" Foreground="#FFFFFFFF" BorderBrush="#FF2F80ED" Margin="0,0,9,0"/>
                                         <Button x:Name="RevertPowerPlanButton" Content="Revert previous" Click="RevertPowerPlan_Click" IsEnabled="False"/>
                                         <Button Content="Refresh" Click="RefreshPowerPlans_Click" Margin="9,0,0,0"/>
                                     </StackPanel>
-                                    <TextBlock x:Name="PowerPlanOperationMessage" FontSize="11" Foreground="#FF9BA4AC" TextWrapping="Wrap" Margin="0,15,0,0"/>
+                                    <TextBlock x:Name="PowerPlanOperationMessage" FontSize="11" Foreground="#FF71849A" TextWrapping="Wrap" Margin="0,15,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Background="#FF202529" CornerRadius="8" Padding="15" Margin="0,14,0,0">
-                                <TextBlock Text="Power settings affect temperature, fan noise, battery runtime and performance. A higher-performance plan is not automatically better for every device." FontSize="11" Foreground="#FF9BA3AA" TextWrapping="Wrap"/>
+                            <Border Background="#FFEAF3FC" CornerRadius="8" Padding="15" Margin="0,14,0,0">
+                                <TextBlock Text="Power settings affect temperature, fan noise, battery runtime and performance. A higher-performance plan is not automatically better for every device." FontSize="11" Foreground="#FF61758C" TextWrapping="Wrap"/>
                             </Border>
                         </StackPanel>
                     </Grid>
@@ -292,7 +305,7 @@
                     <Grid x:Name="PlaceholderPage" Visibility="Collapsed">
                         <StackPanel>
                             <TextBlock x:Name="PlaceholderTitle" Text="System information" FontSize="27" FontWeight="SemiBold"/>
-                            <TextBlock x:Name="PlaceholderDescription" Text="Workspace details and controls." FontSize="12" Foreground="#FF929BA3" TextWrapping="Wrap" Margin="0,8,0,18"/>
+                            <TextBlock x:Name="PlaceholderDescription" Text="Workspace details and controls." FontSize="12" Foreground="#FF71849A" TextWrapping="Wrap" Margin="0,8,0,18"/>
                             <StackPanel x:Name="PlaceholderBody" Margin="0,0,0,0"/>
                         </StackPanel>
                     </Grid>
