@@ -71,6 +71,9 @@ public sealed class MaintenanceService
         }
     }
 
+    public IReadOnlyList<string> GetDisabledStartupEntries() =>
+        ReadStartupBackups().Select(x => x.ValueName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x => x).ToArray();
+
     public ToolResult RestoreStartupEntry(string name)
     {
         try
@@ -191,6 +194,48 @@ public sealed class MaintenanceService
         return result.ExitCode == 0
             ? new(true, "Windows CPU compression assessment completed. Compare results on the same PC under similar conditions.", result.Output)
             : new(false, "The Windows CPU assessment did not complete.", result.Output);
+    }
+
+    public ToolResult OpenWindowsGameMode()
+    {
+        EnsureWindows();
+        try
+        {
+            Process.Start(new ProcessStartInfo("ms-settings:gaming-gamemode") { UseShellExecute = true });
+            return new(true, "Windows Gaming settings opened. Review Game Mode on this device.");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return new(false, ex.Message);
+        }
+    }
+
+    public ToolResult LaunchElevatedRepair(string arguments)
+    {
+        EnsureWindows();
+        if (arguments is not (" /scannow" or " /Online /Cleanup-Image /RestoreHealth"))
+            return new(false, "The requested repair command is not on the approved list.");
+        try
+        {
+            var start = new ProcessStartInfo("cmd.exe")
+            {
+                Arguments = "/k " + (arguments.StartsWith(" /scannow", StringComparison.Ordinal)
+                    ? "sfc.exe /scannow"
+                    : "DISM.exe /Online /Cleanup-Image /RestoreHealth"),
+                UseShellExecute = true,
+                Verb = "runas"
+            };
+            Process.Start(start);
+            return new(true, "An elevated Windows repair console was opened. Keep the window open until the scan finishes.");
+        }
+        catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223)
+        {
+            return new(false, "Administrator approval was cancelled. No repair command was started.");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return new(false, ex.Message);
+        }
     }
 
     public ToolResult OpenDeviceManager()
