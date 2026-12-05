@@ -1,0 +1,71 @@
+<Window x:Class="_360Tweaks.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="360 Tweaks" Height="820" Width="1320" MinHeight="700" MinWidth="1100"
+ WindowStartupLocation="CenterScreen" Background="{StaticResource GraphiteBrush}"
+ Foreground="#FFE8EBEE" FontFamily="Segoe UI">
+<Grid>
+ <Grid.ColumnDefinitions><ColumnDefinition Width="238"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+ <Border Grid.Column="0" Background="#FF151719" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+  <DockPanel>
+   <StackPanel DockPanel.Dock="Top" Margin="22,25,18,28">
+    <StackPanel Orientation="Horizontal">
+     <Border Width="36" Height="36" CornerRadius="9" Background="#FFD9DEE3"><TextBlock Text="360" Foreground="#FF151719" FontSize="14" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+     <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="360 TWEAKS" FontSize="15" FontWeight="Bold"/><TextBlock Text="SYSTEM OPTIMISATION" FontSize="9" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/></StackPanel>
+    </StackPanel>
+   </StackPanel>
+   <StackPanel DockPanel.Dock="Bottom" Margin="18,15,18,22"><Border Height="1" Background="{StaticResource LineBrush}" Margin="0,0,0,15"/><TextBlock Text="VERSION 0.1.0 • EARLY BUILD" FontSize="9" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="Built for control." FontSize="11" Foreground="#FFB9C0C6" Margin="0,6,0,0"/></StackPanel>
+   <StackPanel Margin="13,0">
+    <TextBlock Text="WORKSPACE" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="12,0,0,10"/>
+    <Button Content="Overview" Tag="Overview" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
+    <Button Content="Tweak catalogue" Tag="Tweaks" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
+    <Button Content="System information" Tag="System" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
+    <Button Content="Restore &amp; history" Tag="Restore" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
+    <TextBlock Text="PREFERENCES" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="12,28,0,10"/>
+    <Button Content="Settings" Tag="Settings" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
+   </StackPanel>
+  </DockPanel>
+ </Border>
+ <Grid Grid.Column="1">
+  <Grid.RowDefinitions><RowDefinition Height="72"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <Border Grid.Row="0" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1"><Grid Margin="30,0"><TextBlock x:Name="PageTitle" Text="Overview" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><Ellipse Width="7" Height="7" Fill="#FF9BA6AF" Margin="0,0,8,0"/><TextBlock Text="LOCAL MODE" FontSize="10" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/></StackPanel></Grid></Border>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+   <Grid Margin="30,27,30,35">
+    <Grid x:Name="OverviewPage">
+     <StackPanel>
+      <Border Background="#FF1D2125" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="13" Padding="25" Margin="0,0,0,20">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="YOUR SYSTEM. YOUR CONTROL." FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="Optimise with confidence." FontSize="29" FontWeight="SemiBold" Margin="0,12,0,7"/><TextBlock Text="Understand your PC, review changes and keep control of every adjustment." FontSize="13" Foreground="#FFAAB2B9"/><Button Content="Explore tweaks  →" Click="OpenTweaks_Click" HorizontalAlignment="Left" Margin="0,21,0,0" Background="#FFD9DEE3" Foreground="#FF171A1D" BorderBrush="#FFD9DEE3"/></StackPanel>
+        <Border Grid.Column="1" Width="118" Height="118" CornerRadius="59" BorderBrush="#FF68727B" BorderThickness="1" Background="#FF242A2F" VerticalAlignment="Center"><TextBlock Text="360" FontSize="34" FontWeight="Light" Foreground="#FFD9DEE3" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+       </Grid>
+      </Border>
+      <TextBlock Text="WORKSPACE SNAPSHOT" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,12"/>
+      <UniformGrid Columns="3" Rows="1" Margin="0,0,0,20">
+       <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,0,10,0"><StackPanel><TextBlock Text="CATALOGUE ENTRIES" FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock x:Name="TweakCount" Text="8" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBlock Text="Initial entries" FontSize="11" Foreground="{StaticResource MutedBrush}"/></StackPanel></Border>
+       <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="5,0"><StackPanel><TextBlock Text="READY TO APPLY" FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="0" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBlock Text="No unverified actions" FontSize="11" Foreground="{StaticResource MutedBrush}"/></StackPanel></Border>
+       <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="10,0,0,0"><StackPanel><TextBlock Text="PROTECTION" FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="ON" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBlock Text="Preview-first workflow" FontSize="11" Foreground="{StaticResource MutedBrush}"/></StackPanel></Border>
+      </UniformGrid>
+      <TextBlock Text="QUICK ACCESS" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,12"/>
+      <UniformGrid Columns="2" Rows="1"><Button Content="Browse tweak catalogue  →" Tag="Tweaks" Click="Navigate_Click" HorizontalContentAlignment="Left" Padding="18" Margin="0,0,8,0"/><Button Content="View system information  →" Tag="System" Click="Navigate_Click" HorizontalContentAlignment="Left" Padding="18" Margin="8,0,0,0"/></UniformGrid>
+      <TextBlock Text="Changes are not applied automatically. Features are enabled only after their implementation and rollback paths are verified." TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="2,22,0,0"/>
+     </StackPanel>
+    </Grid>
+    <Grid x:Name="TweaksPage" Visibility="Collapsed">
+     <StackPanel><TextBlock Text="Tweak catalogue" FontSize="26" FontWeight="SemiBold"/><TextBlock Text="Browse planned optimisations. Entries stay unavailable until their complete apply and rollback paths are ready." Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,18"/>
+      <ComboBox x:Name="CategoryFilter" Width="220" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="CategoryFilter_SelectionChanged" Padding="8" Margin="0,0,0,15"><ComboBoxItem Content="All categories"/><ComboBoxItem Content="Gaming"/><ComboBoxItem Content="Power"/><ComboBoxItem Content="System"/><ComboBoxItem Content="Storage"/><ComboBoxItem Content="Network"/></ComboBox>
+      <ItemsControl x:Name="TweakList"><ItemsControl.ItemTemplate><DataTemplate>
+       <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="9" Padding="17" Margin="0,0,0,10">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <StackPanel><StackPanel Orientation="Horizontal"><TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="{Binding Category, StringFormat=  •  {0}}" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="8,1,0,0"/></StackPanel><TextBlock Text="{Binding Description}" FontSize="12" Foreground="#FFADB5BC" TextWrapping="Wrap" Margin="0,7,15,0"/><TextBlock Text="{Binding StatusNote}" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,0"/></StackPanel>
+         <StackPanel Grid.Column="1" VerticalAlignment="Top"><Border Background="#FF30363B" CornerRadius="5" Padding="9,5"><TextBlock Text="NOT IMPLEMENTED" FontSize="9" Foreground="#FFD9DEE3"/></Border><TextBlock Text="{Binding Risk, StringFormat=Risk: {0}}" FontSize="10" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right" Margin="0,8,0,0"/></StackPanel>
+        </Grid>
+       </Border>
+      </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+     </StackPanel>
+    </Grid>
+    <Grid x:Name="PlaceholderPage" Visibility="Collapsed"><StackPanel><TextBlock x:Name="PlaceholderTitle" Text="System information" FontSize="26" FontWeight="SemiBold"/><TextBlock x:Name="PlaceholderDescription" Text="This workspace is being built." FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,10,0,0"/><Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="20" Margin="0,22,0,0"><TextBlock Text="This section is not connected to system-changing operations yet. No fake controls or sample system readings are shown." Foreground="#FFB8C0C7" FontSize="12" TextWrapping="Wrap"/></Border></StackPanel></Grid>
+   </Grid>
+  </ScrollViewer>
+ </Grid>
+</Grid>
+</Window>
