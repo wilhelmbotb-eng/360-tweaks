@@ -9,6 +9,7 @@ static void Require(bool condition, string message)
 
 var service = new RegistryChangeService();
 var testPath = $@"Software\360Tweaks\SelfTest\{Guid.NewGuid():N}";
+var existingPath = $@"Software\360Tweaks\SelfTestExisting\{Guid.NewGuid():N}";
 var request = new RegistryChangeRequest(
     "Self-test DWORD",
     "Verifies a reversible user-scope registry transaction.",
@@ -40,7 +41,6 @@ try
     using (var after = Registry.CurrentUser.OpenSubKey(testPath))
         Require(after is null, "Revert did not remove the key created by the transaction.");
 
-    var existingPath = $@"Software\360Tweaks\SelfTestExisting\{Guid.NewGuid():N}";
     using (var key = Registry.CurrentUser.CreateSubKey(existingPath))
         key!.SetValue("TestFlag", 0, RegistryValueKind.DWord);
 
@@ -69,4 +69,5 @@ finally
 {
     using var root = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Default);
     root.DeleteSubKeyTree(testPath, throwOnMissingSubKey: false);
+    root.DeleteSubKeyTree(existingPath, throwOnMissingSubKey: false);
 }
