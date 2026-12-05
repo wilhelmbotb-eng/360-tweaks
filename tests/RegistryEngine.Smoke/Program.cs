@@ -7,6 +7,10 @@ static void Require(bool condition, string message)
     if (!condition) throw new InvalidOperationException(message);
 }
 
+var powerPlans = await new PowerPlanService().GetPlansAsync();
+Require(powerPlans.Count > 0, "Windows did not return any power plans.");
+Require(powerPlans.Count(plan => plan.IsActive) == 1, "Power plan inventory did not identify exactly one active plan.");
+
 var service = new RegistryChangeService();
 var testPath = $@"Software\360Tweaks\SelfTest\{Guid.NewGuid():N}";
 var existingPath = $@"Software\360Tweaks\SelfTestExisting\{Guid.NewGuid():N}";
@@ -63,7 +67,7 @@ try
     };
     Require(!service.Preview(protectedRequest).IsValid, "Protected machine registry path was not rejected.");
 
-    Console.WriteLine("Registry transaction smoke tests passed.");
+    Console.WriteLine("Power plan inventory and registry transaction smoke tests passed.");
 }
 finally
 {
