@@ -188,6 +188,21 @@ public sealed class MaintenanceService
             : new(false, "Could not read installed app packages.", result.Output);
     }
 
+    public async Task<ToolResult> RemoveInstalledAppAsync(string packageFullName, CancellationToken cancellationToken = default)
+    {
+        EnsureWindows();
+        if (string.IsNullOrWhiteSpace(packageFullName) ||
+            !System.Text.RegularExpressions.Regex.IsMatch(packageFullName, @"^[A-Za-z0-9._-]+$"))
+            return new(false, "The selected package identifier is invalid.");
+        var script = $"$pkg = Get-AppxPackage | Where-Object {{ $_.PackageFullName -eq '{packageFullName}' }}; if ($null -eq $pkg) {{ throw 'Package not found for this user.' }}; $pkg | Remove-AppxPackage -ErrorAction Stop; 'Removed package for the current user.'";
+        var encoded = Convert.ToBase64String(System.Text.Encoding.Unicode.GetBytes(script));
+        var result = await RunProcessAsync("powershell.exe", ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+            TimeSpan.FromSeconds(45), cancellationToken);
+        return result.ExitCode == 0
+            ? new(true, $"Uninstalled '{packageFullName}' for the current Windows user.", result.Output)
+            : new(false, $"Could not uninstall '{packageFullName}'.", result.Output);
+    }
+
     public async Task<ToolResult> RunCpuBenchmarkAsync(CancellationToken cancellationToken = default)
     {
         EnsureWindows();
