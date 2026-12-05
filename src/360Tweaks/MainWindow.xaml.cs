@@ -58,6 +58,30 @@ public partial class MainWindow : Window
             "game-bar" => new RegistryChangeRequest(
                 tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
                 @"Software\Microsoft\Windows\CurrentVersion\GameDVR", "AppCaptureEnabled", RegistryValueKind.DWord, 0),
+            "transparency-effects" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "EnableTransparency", RegistryValueKind.DWord, 0),
+            "window-animations" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Control Panel\Desktop\WindowMetrics", "MinAnimate", RegistryValueKind.String, "0"),
+            "file-extensions" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "HideFileExt", RegistryValueKind.DWord, 0),
+            "hidden-files" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "Hidden", RegistryValueKind.DWord, 1),
+            "mouse-acceleration" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Control Panel\Mouse", "MouseSpeed", RegistryValueKind.String, "0"),
+            "dark-mode" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", RegistryValueKind.DWord, 0),
+            "taskbar-widgets" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarDa", RegistryValueKind.DWord, 0),
+            "suggested-content" => new RegistryChangeRequest(
+                tweak.Name, tweak.Description, RegistryHiveTarget.CurrentUser,
+                @"Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager", "SystemPaneSuggestionsEnabled", RegistryValueKind.DWord, 0),
             _ => null
         };
 
