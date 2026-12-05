@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Text.Json;
 using _360Tweaks.Models;
 using _360Tweaks.Services;
 
@@ -233,6 +234,7 @@ public partial class MainWindow : Window
                 {
                     var result = await _maintenanceService.GetInstalledAppsAsync();
                     ShowToolResult(result);
+                    if (result.Success) RenderInstalledApps(result.Output);
                 });
                 break;
             case "Drivers":
@@ -326,6 +328,61 @@ public partial class MainWindow : Window
                     ShowPage("Startup");
                     return Task.CompletedTask;
                 });
+        }
+    }
+
+
+    private void RenderInstalledApps(string json)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            var packages = document.RootElement.ValueKind == JsonValueKind.Array
+                ? document.RootElement.EnumerateArray().ToArray()
+                : document.RootElement.ValueKind == JsonValueKind.Object ? new[] { document.RootElement } : [];
+            var count = 0;
+            foreach (var package in packages)
+            {
+                if (!package.TryGetProperty("Name", out var nameElement) ||
+                    !package.TryGetProperty("PackageFullName", out var fullNameElement)) continue;
+                var name = nameElement.GetString() ?? "Unknown app";
+                var fullName = fullNameElement.GetString() ?? "";
+                if (string.IsNullOrWhiteSpace(fullName)) continue;
+                count++;
+                var card = new Border
+                {
+                    Background = (Brush)FindResource("PanelBrush"), BorderBrush = (Brush)FindResource("LineBrush"),
+                    BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
+                    Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 8)
+                };
+                var grid = new Grid();
+                grid.ColumnDefinitions.Add(new ColumnDefinition());
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                var stack = new StackPanel();
+                stack.Children.Add(new TextBlock { Text = name, FontSize = 13, FontWeight = FontWeights.SemiBold });
+                stack.Children.Add(new TextBlock { Text = fullName, FontSize = 9, Foreground = (Brush)FindResource("MutedBrush"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 5, 10, 0) });
+                grid.Children.Add(stack);
+                var remove = new Button { Content = "Uninstall", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+                remove.Click += async (_, _) =>
+                {
+                    var confirm = MessageBox.Show($"Uninstall '{name}' for the current Windows user? This may remove app data and cannot always be undone.", "Confirm app removal", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                    if (confirm != MessageBoxResult.Yes) return;
+                    remove.IsEnabled = false;
+                    var result = await _maintenanceService.RemoveInstalledAppAsync(fullName);
+                    ShowToolResult(result);
+                    if (result.Success) ShowPage("Debloat");
+                    else remove.IsEnabled = true;
+                };
+                Grid.SetColumn(remove, 1);
+                grid.Children.Add(remove);
+                card.Child = grid;
+                PlaceholderBody.Children.Insert(Math.Max(0, PlaceholderBody.Children.Count - 1), card);
+            }
+            SetToolOutput($"Found {count} installed app package(s) for the current user. Review carefully before uninstalling.");
+        }
+        catch (JsonException ex)
+        {
+            SetToolOutput($"The installed-app scan returned data that could not be read: {ex.Message}");
         }
     }
 
