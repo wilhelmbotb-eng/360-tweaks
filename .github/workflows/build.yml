@@ -1,10 +1,11 @@
-name: Build
+name: Build 360 Tweaks
 
 on:
   push:
-    branches: [ main ]
+    branches: [main, "build/**"]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -12,11 +13,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup .NET
+      - name: Install .NET 8
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
       - name: Restore
-        run: dotnet restore src/360Tweaks/360Tweaks.csproj
+        run: dotnet restore ./src/360Tweaks/360Tweaks.csproj
       - name: Build
-        run: dotnet build src/360Tweaks/360Tweaks.csproj --configuration Release --no-restore
+        run: dotnet build ./src/360Tweaks/360Tweaks.csproj --configuration Release --no-restore
