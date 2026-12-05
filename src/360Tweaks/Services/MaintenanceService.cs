@@ -19,8 +19,8 @@ public sealed class MaintenanceService
 
     private static readonly string[] StartupRunKeys =
     [
-        @"Software\\Microsoft\\Windows\\CurrentVersion\\Run",
-        @"Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
+        @"Software\Microsoft\Windows\CurrentVersion\Run",
+        @"Software\Microsoft\Windows\CurrentVersion\RunOnce"
     ];
 
     public IReadOnlyList<StartupEntry> GetStartupEntries()
