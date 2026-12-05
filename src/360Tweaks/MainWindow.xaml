@@ -14,12 +14,13 @@
      <StackPanel Margin="11,0,0,0" VerticalAlignment="Center"><TextBlock Text="360 TWEAKS" FontSize="15" FontWeight="Bold"/><TextBlock Text="SYSTEM OPTIMISATION" FontSize="9" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/></StackPanel>
     </StackPanel>
    </StackPanel>
-   <StackPanel DockPanel.Dock="Bottom" Margin="18,15,18,22"><Border Height="1" Background="{StaticResource LineBrush}" Margin="0,0,0,15"/><TextBlock Text="VERSION 0.2.0 • DEVELOPMENT" FontSize="9" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="Built for control." FontSize="11" Foreground="#FFB9C0C6" Margin="0,6,0,0"/></StackPanel>
+   <StackPanel DockPanel.Dock="Bottom" Margin="18,15,18,22"><Border Height="1" Background="{StaticResource LineBrush}" Margin="0,0,0,15"/><TextBlock Text="VERSION 0.3.0 • DEVELOPMENT" FontSize="9" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="Built for control." FontSize="11" Foreground="#FFB9C0C6" Margin="0,6,0,0"/></StackPanel>
    <StackPanel Margin="13,0">
     <TextBlock Text="WORKSPACE" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="12,0,0,10"/>
     <Button Content="Overview" Tag="Overview" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
     <Button Content="Tweak catalogue" Tag="Tweaks" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
     <Button Content="System information" Tag="System" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
+    <Button Content="Power plans" Tag="Power" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
     <Button Content="Restore &amp; history" Tag="Restore" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
     <TextBlock Text="PREFERENCES" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="12,28,0,10"/>
     <Button Content="Settings" Tag="Settings" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
@@ -61,6 +62,26 @@
         </Grid>
        </Border>
       </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+     </StackPanel>
+    </Grid>
+    <Grid x:Name="PowerPage" Visibility="Collapsed">
+     <StackPanel>
+      <TextBlock Text="Power plan manager" FontSize="26" FontWeight="SemiBold"/>
+      <TextBlock Text="Inspect the Windows power schemes available on this PC. Switching plans is explicit and the previous plan is saved for rollback." Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,20"/>
+      <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="11" Padding="22">
+       <StackPanel>
+        <TextBlock Text="AVAILABLE POWER PLANS" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
+        <ComboBox x:Name="PowerPlanSelector" DisplayMemberPath="Name" MinHeight="38" Padding="8" Margin="0,12,0,12"/>
+        <TextBlock x:Name="PowerPlanStatus" Text="Reading power plans..." FontSize="12" Foreground="#FFD5DADF" TextWrapping="Wrap" Margin="0,0,0,15"/>
+        <StackPanel Orientation="Horizontal">
+         <Button Content="Set active plan" Click="ActivatePowerPlan_Click" Background="#FFD9DEE3" Foreground="#FF171A1D" BorderBrush="#FFD9DEE3" Margin="0,0,9,0"/>
+         <Button x:Name="RevertPowerPlanButton" Content="Revert previous plan" Click="RevertPowerPlan_Click" IsEnabled="False"/>
+         <Button Content="Refresh" Click="RefreshPowerPlans_Click" Margin="9,0,0,0"/>
+        </StackPanel>
+        <TextBlock x:Name="PowerPlanOperationMessage" FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,15,0,0"/>
+       </StackPanel>
+      </Border>
+      <TextBlock Text="Changing power plans can affect performance, battery runtime, temperatures and fan noise. Choose a plan suited to the device and workload." FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="2,18,0,0"/>
      </StackPanel>
     </Grid>
     <Grid x:Name="PlaceholderPage" Visibility="Collapsed"><StackPanel><TextBlock x:Name="PlaceholderTitle" Text="System information" FontSize="26" FontWeight="SemiBold"/><TextBlock x:Name="PlaceholderDescription" Text="This workspace is being built." FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,10,0,0"/><StackPanel x:Name="PlaceholderBody" Margin="0,18,0,0"/></StackPanel></Grid>

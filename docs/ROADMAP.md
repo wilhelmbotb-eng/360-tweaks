@@ -1,10 +1,9 @@
 # 360 Tweaks — Development roadmap
 
 ## Build principles
-- Independent implementation; no proprietary source, assets, or copied internal code.
-- Windows-native interfaces and documented configuration paths.
-- Every system change must have a preview, original-value capture, verification, rollback, and audit entry.
-- No automatic bulk changes, forced service disabling, or unsupported BIOS writes.
+- Independent implementation using Windows-native APIs and documented configuration paths.
+- Every system change requires a preview, original-value capture, verification, rollback and audit entry.
+- No automatic bulk changes, forced service disabling or unsupported BIOS writes.
 - A feature is not marked complete until it builds and has been tested on supported Windows versions.
 
 ## Milestone 1 — Foundation
@@ -13,18 +12,20 @@
 - [x] Initial catalogue model
 - [x] Live local system snapshot service
 - [x] Local JSONL activity log
-- [ ] Unit-test project and CI build
+- [x] Windows CI build
 
 ## Milestone 2 — Safe core
-- [ ] Reversible registry transaction engine
+- [x] Reversible registry transaction engine (preview, backup, verify, rollback)
+- [x] Windows smoke tests for registry preview, apply and revert
 - [ ] Restore-point preflight and explicit user confirmation
-- [ ] Change history with restore actions
+- [ ] Change history UI with restore actions
 - [ ] Admin capability detection and safe elevation flow
 - [ ] Settings backup and export
 
 ## Milestone 3 — Optimisation modules
+- [x] Power-plan inventory
+- [x] Explicit power-plan switching with previous-plan backup and restore
 - [ ] Gaming and capture settings
-- [ ] Power-plan inspection and safe plan switching
 - [ ] Startup application inventory
 - [ ] Temporary-file scan with allowlisted cleanup
 - [ ] Network diagnostics (read-only first)

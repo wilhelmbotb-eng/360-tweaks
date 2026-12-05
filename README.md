@@ -12,7 +12,11 @@ A Windows 10/11 optimisation and diagnostics utility built independently for the
 - Overview and tweak catalogue navigation
 - Live local system information: processor name, logical processors, physical memory, system-drive capacity, Windows version and device name
 - Local JSON Lines activity log under the user's LocalAppData 360Tweaks/Logs directory
-- Catalogue entries clearly marked unavailable until apply, verification and rollback are implemented
+- Reversible registry transaction service with preview, backup, verification and rollback
+- Windows registry smoke tests in CI for preview, apply and revert scenarios
+- Power plan inventory and explicit switching using powercfg.exe
+- Previous power plan is persisted to a backup and can be restored
+- Catalogue entries remain unavailable until each tweak is independently implemented and verified
 
 ## Design and safety principles
 - Every actionable tweak explains its purpose and risk
@@ -26,13 +30,14 @@ A Windows 10/11 optimisation and diagnostics utility built independently for the
 Requires Windows and the .NET 8 SDK with the Windows Desktop workload.
 
 ```powershell
-dotnet restore ./src/360Tweaks/360Tweaks.csproj
+dotnet restore ./tests/RegistryEngine.Smoke/RegistryEngine.Smoke.csproj
 dotnet build ./src/360Tweaks/360Tweaks.csproj --configuration Release
+dotnet run --project ./tests/RegistryEngine.Smoke/RegistryEngine.Smoke.csproj --configuration Release
 dotnet run --project ./src/360Tweaks/360Tweaks.csproj
 ```
 
 ## Development
-See [docs/ROADMAP.md](docs/ROADMAP.md). The project is developed in small verifiable milestones. A feature is not marked complete until it builds and its behaviour and rollback path have been tested on supported Windows versions.
+See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/REGISTRY-ENGINE.md](docs/REGISTRY-ENGINE.md). Power-plan behaviour is described in [docs/POWER-PLANS.md](docs/POWER-PLANS.md).
 
 ## Safety
-This software can change Windows configuration as features are added. Review each operation before applying it. Create a restore point and keep backups before making system-level changes. Some operations may require administrator privileges.
+This software can change Windows configuration. Review each operation before applying it. The application asks for confirmation before switching power plans and saves the previous scheme for rollback. Some operations may require administrator privileges.
