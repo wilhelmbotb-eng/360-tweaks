@@ -15,7 +15,7 @@
     </StackPanel>
    </StackPanel>
    <StackPanel DockPanel.Dock="Bottom" Margin="18,15,18,22"><Border Height="1" Background="{StaticResource LineBrush}" Margin="0,0,0,15"/><TextBlock Text="VERSION 0.3.0 • DEVELOPMENT" FontSize="9" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="Built for control." FontSize="11" Foreground="#FFB9C0C6" Margin="0,6,0,0"/></StackPanel>
-   <StackPanel Margin="13,0">
+   <ScrollViewer Margin="0" VerticalScrollBarVisibility="Auto"><StackPanel Margin="13,0">
     <TextBlock Text="WORKSPACE" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="12,0,0,10"/>
     <Button Content="Overview" Tag="Overview" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
     <Button Content="Tweak catalogue" Tag="Tweaks" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
@@ -34,7 +34,7 @@
     <Button Content="Windows repair" Tag="Repair" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
     <TextBlock Text="PREFERENCES" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="12,28,0,10"/>
     <Button Content="Settings" Tag="Settings" Click="Navigate_Click" HorizontalContentAlignment="Left" Margin="0,2"/>
-   </StackPanel>
+   </StackPanel></ScrollViewer>
   </DockPanel>
  </Border>
  <Grid Grid.Column="1">
@@ -53,11 +53,12 @@
       <TextBlock Text="WORKSPACE SNAPSHOT" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,12"/>
       <UniformGrid Columns="3" Rows="1" Margin="0,0,0,20">
        <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="0,0,10,0"><StackPanel><TextBlock Text="CATALOGUE ENTRIES" FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock x:Name="TweakCount" Text="8" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBlock Text="Initial entries" FontSize="11" Foreground="{StaticResource MutedBrush}"/></StackPanel></Border>
-       <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="5,0"><StackPanel><TextBlock Text="READY TO APPLY" FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="0" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBlock Text="No unverified actions" FontSize="11" Foreground="{StaticResource MutedBrush}"/></StackPanel></Border>
-       <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="10,0,0,0"><StackPanel><TextBlock Text="PROTECTION" FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="ON" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBlock Text="Preview-first workflow" FontSize="11" Foreground="{StaticResource MutedBrush}"/></StackPanel></Border>
+       <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="5,0"><StackPanel><TextBlock Text="READY TO APPLY" FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="0" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBlock Text="Only verified actions enabled" FontSize="11" Foreground="{StaticResource MutedBrush}"/></StackPanel></Border>
+       <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="18" Margin="10,0,0,0"><StackPanel><TextBlock Text="CHANGE SAFETY" FontSize="10" Foreground="{StaticResource MutedBrush}"/><TextBlock Text="ON" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBlock Text="Preview-first workflow" FontSize="11" Foreground="{StaticResource MutedBrush}"/></StackPanel></Border>
       </UniformGrid>
       <TextBlock Text="QUICK ACCESS" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,12"/>
       <UniformGrid Columns="2" Rows="1"><Button Content="Browse tweak catalogue  →" Tag="Tweaks" Click="Navigate_Click" HorizontalContentAlignment="Left" Padding="18" Margin="0,0,8,0"/><Button Content="View live system information  →" Tag="System" Click="Navigate_Click" HorizontalContentAlignment="Left" Padding="18" Margin="8,0,0,0"/></UniformGrid>
+      <UniformGrid Columns="3" Rows="1" Margin="0,10,0,0"><Button Content="Startup manager  →" Tag="Startup" Click="Navigate_Click" HorizontalContentAlignment="Left" Padding="16" Margin="0,0,7,0"/><Button Content="System cleaner  →" Tag="Cleaner" Click="Navigate_Click" HorizontalContentAlignment="Left" Padding="16" Margin="4,0"/><Button Content="Network tools  →" Tag="Network" Click="Navigate_Click" HorizontalContentAlignment="Left" Padding="16" Margin="7,0,0,0"/></UniformGrid>
       <TextBlock Text="Changes are not applied automatically. Features are enabled only after their implementation and rollback paths are verified." TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="2,22,0,0"/>
      </StackPanel>
     </Grid>
