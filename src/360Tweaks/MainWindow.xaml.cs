@@ -337,9 +337,9 @@ public partial class MainWindow : Window
         try
         {
             using var document = JsonDocument.Parse(json);
-            var packages = document.RootElement.ValueKind == JsonValueKind.Array
+            IEnumerable<JsonElement> packages = document.RootElement.ValueKind == JsonValueKind.Array
                 ? document.RootElement.EnumerateArray().ToArray()
-                : document.RootElement.ValueKind == JsonValueKind.Object ? new[] { document.RootElement } : [];
+                : document.RootElement.ValueKind == JsonValueKind.Object ? new[] { document.RootElement } : Enumerable.Empty<JsonElement>();
             var count = 0;
             foreach (var package in packages)
             {
