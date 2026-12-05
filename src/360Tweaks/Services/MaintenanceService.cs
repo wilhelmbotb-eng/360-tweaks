@@ -57,7 +57,7 @@ public sealed class MaintenanceService
             if (current is null) return new(false, "The startup entry no longer exists.");
             var backups = ReadStartupBackups();
             backups.RemoveAll(x => x.RegistryPath == entry.RegistryPath && x.ValueName == entry.ValueName);
-            backups.Add(new StartupBackup(entry.RegistryPath, entry.ValueName, current.ToString() ?? ""));
+            backups.Add(new StartupBackup(entry.RegistryPath, entry.ValueName, current.ToString() ?? "", key.GetValueKind(entry.ValueName).ToString()));
             Directory.CreateDirectory(Path.GetDirectoryName(StartupBackupPath)!);
             var temp = StartupBackupPath + ".tmp";
             File.WriteAllText(temp, JsonSerializer.Serialize(backups, new JsonSerializerOptions { WriteIndented = true }));
@@ -85,7 +85,8 @@ public sealed class MaintenanceService
                 return new(false, "The backup points to an unsupported registry location.");
             using var key = Registry.CurrentUser.CreateSubKey(backup.RegistryPath, writable: true);
             if (key is null) return new(false, "Could not open the startup registry key.");
-            key.SetValue(backup.ValueName, backup.Command, RegistryValueKind.String);
+            var kind = Enum.TryParse<RegistryValueKind>(backup.Kind, out var parsedKind) ? parsedKind : RegistryValueKind.String;
+            key.SetValue(backup.ValueName, backup.Command, kind);
             backups.Remove(backup);
             File.WriteAllText(StartupBackupPath, JsonSerializer.Serialize(backups, new JsonSerializerOptions { WriteIndented = true }));
             return new(true, $"Restored '{name}' to startup.");
@@ -292,6 +293,6 @@ public sealed class MaintenanceService
         if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException("This tool is only available on Windows.");
     }
 
-    private sealed record StartupBackup(string RegistryPath, string ValueName, string Command);
+    private sealed record StartupBackup(string RegistryPath, string ValueName, string Command, string Kind);
     private sealed record ProcessResult(int ExitCode, string Output);
 }
