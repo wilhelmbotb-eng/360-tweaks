@@ -41,7 +41,10 @@ public partial class MainWindow : Window
         {
             "Overview" => "Overview", "Tweaks" => "Tweak catalogue",
             "System" => "System information", "Power" => "Power plans",
-            "Restore" => "Restore & history", "Settings" => "Settings", _ => page
+            "Restore" => "Restore & history", "Startup" => "Startup manager", "Cleaner" => "System cleaner",
+            "Network" => "Network tools", "Services" => "Service manager", "Debloat" => "Debloat",
+            "Drivers" => "Driver centre", "Gaming" => "Gaming profiles", "Benchmark" => "Benchmark",
+            "Repair" => "Windows repair", "Settings" => "Settings", _ => page
         };
 
         if (page == "Power")
