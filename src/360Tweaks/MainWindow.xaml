@@ -257,7 +257,7 @@
                             <TextBlock Text="Tweak library" Style="{StaticResource PageHeading}"/>
                             <TextBlock Text="Browse Windows adjustments, understand what they change and review their risk before applying." Style="{StaticResource PageSubheading}"/>
                             <ComboBox x:Name="CategoryFilter" Width="230" HorizontalAlignment="Left" SelectedIndex="0" SelectionChanged="CategoryFilter_SelectionChanged" Padding="9" Margin="0,0,0,15">
-                                <ComboBoxItem Content="All categories"/><ComboBoxItem Content="Gaming"/><ComboBoxItem Content="Power"/><ComboBoxItem Content="System"/><ComboBoxItem Content="Storage"/><ComboBoxItem Content="Network"/>
+                                <ComboBoxItem Content="All categories"/><ComboBoxItem Content="Gaming"/><ComboBoxItem Content="Power"/><ComboBoxItem Content="System"/><ComboBoxItem Content="Storage"/><ComboBoxItem Content="Network"/><ComboBoxItem Content="Appearance"/><ComboBoxItem Content="File Explorer"/>
                             </ComboBox>
                             <ItemsControl x:Name="TweakList">
                                 <ItemsControl.ItemTemplate>
