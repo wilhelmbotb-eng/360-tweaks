@@ -196,7 +196,7 @@ public partial class MainWindow : Window
         switch (page)
         {
             case "Startup":
-                AddToolButton("Refresh startup entries", () => RenderStartupEntries());
+                AddToolButton("Refresh startup entries", () => { RenderStartupEntries(); return Task.CompletedTask; });
                 RenderStartupEntries();
                 break;
             case "Cleaner":
